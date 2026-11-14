@@ -561,7 +561,7 @@
   <header class="masthead">
     <p class="eyebrow">VintagePod · User guide · iPhone &amp; iPad</p>
     <h1>Everything runs through the wheel.</h1>
-    <p class="lede">VintagePod is a click-wheel music player for iOS. There are no
+    <p class="lede">VintagePod is a scroll-wheel music player for iOS. There are no
       tab bars and no swipe gestures — you spin, press, and hold a single wheel to reach
       every screen. Learn the wheel and you know the whole app.</p>
     <div class="masthead__meta">
@@ -591,13 +591,13 @@
       <p class="readout__zone" id="readout-zone">The ring</p>
       <h2 id="readout-title">Spin to move</h2>
       <p id="readout-body">Drag your finger around the outer ring. Every 15 degrees
-        clicks one step — down the list, along Cover Flow, up the volume. Spin
+        clicks one step — down the list, along the album carousel, up the volume. Spin
         further and faster to cover a long list; the wheel keeps counting as long
         as your finger keeps circling.</p>
       <div class="readout__hold">
-        <p id="readout-hold"><strong>Good to know:</strong> the four labels are
-          printed on the ring, but the zones are wedges — the whole top quarter is
-          MENU, the whole bottom quarter is play/pause. You never have to aim.</p>
+        <p id="readout-hold"><strong>Good to know:</strong> the four round buttons under the
+          wheel do the same jobs, and the unmarked ring still answers too — the whole
+          top quarter is BACK, the whole bottom quarter is play/pause. You never have to aim.</p>
       </div>
     </div>
   </div>
@@ -620,12 +620,12 @@
 
       <dt>Hold centre</dt>
       <dd>Opens options for whatever is highlighted: <strong>Add to
-        On-The-Go</strong>, remove from a playlist, Browse Album, Browse Artist.</dd>
+        Quick List</strong>, remove from a playlist, Browse Album, Browse Artist.</dd>
 
-      <dt>MENU</dt>
+      <dt>BACK</dt>
       <dd>Goes back one screen, and remembers where the highlight was.</dd>
 
-      <dt>Hold MENU</dt>
+      <dt>Hold BACK</dt>
       <dd>Jumps straight to the main menu from anywhere.</dd>
 
       <dt>◀◀ / ▶▶</dt>
@@ -637,8 +637,15 @@
         moving until you let go.</dd>
 
       <dt>▶❙❙</dt>
-      <dd>Play or pause. With an album, artist, playlist or Cover Flow cover
+      <dd>Play or pause. With an album, artist, playlist or album-carousel cover
         highlighted, it plays that whole thing immediately instead.</dd>
+
+      <dt>Touch the screen</dt>
+      <dd>The display answers your finger too. In lists, tap a row to open it,
+        drag up or down to move the highlight, and swipe right to go back. On Now
+        Playing, a vertical drag works like spinning the ring; in the album
+        carousel, swipe sideways. Games and the Wheel Tutorial are wheel-only.
+        Turn it off with <strong>Settings › Touch Screen</strong>.</dd>
     </dl>
   </section>
 
@@ -701,13 +708,13 @@
           remote browsing feel identical.</p>
 
         <ul class="feat">
-          <li><b>Cover Flow</b> — spin through album art. Select opens the album;
-            ▶❙❙ plays it where it stands. Hidden when Monochrome is set to
-            Authentic, which predates album art.</li>
+          <li><b>Album Carousel</b> — spin through album art. Select opens the album;
+            ▶❙❙ plays it where it stands. Needs the color screen (Pro); hidden
+            while Monochrome is set to Authentic, which shows no album art.</li>
           <li><b>Search…</b> — type once, get artists, albums and songs in one
             list. Song results play as a queue, so the search itself becomes a
             playlist.</li>
-          <li><b>Playlists</b> — your playlists, plus On-The-Go, plus a rating
+          <li><b>Playlists</b> — your playlists, plus Quick List, plus a rating
             shelf: <b>★★★★★</b>, <b>★★★★ &amp; Up</b>, and so on down to one
             star.</li>
           <li><b>Artists · Albums · Songs · Genres</b> — the ordinary way down.
@@ -716,10 +723,10 @@
             on it at once.</li>
         </ul>
 
-        <h3>On-The-Go</h3>
+        <h3>Quick List</h3>
         <p>Hold the centre button on any song, album, artist or genre and choose
-          <b>Add to On-The-Go</b> to queue it up — the whole album if you held an
-          album row. Hold a song inside a playlist to remove it again. On-The-Go
+          <b>Add to Quick List</b> to queue it up — the whole album if you held an
+          album row. Hold a song inside a playlist to remove it again. Quick List
           lives with your other playlists and survives restarts.</p>
       </div>
 
@@ -727,7 +734,7 @@
         <figure class="lcd">
           <div class="lcd__bar"><span>Music</span><span>▶</span></div>
           <ul class="lcd__rows">
-            <li><span>Cover Flow</span><span>›</span></li>
+            <li><span>Album Carousel</span><span>›</span></li>
             <li><span>Search…</span></li>
             <li class="is-hl"><span>Playlists</span><span>›</span></li>
             <li><span>Artists</span><span>›</span></li>
@@ -772,7 +779,7 @@
       <li><b>Track counter</b> — position in the current queue, like <code>4 of 12</code>.</li>
       <li><b>HI-RES</b> — shown when the file is better than 48 kHz or deeper than
         16-bit. Local files play gapless through VintagePod's own audio engine.</li>
-      <li><b>Hold centre</b> — options for the playing track: add it to On-The-Go,
+      <li><b>Hold centre</b> — options for the playing track: add it to Quick List,
         or jump to its album or artist.</li>
       <li><b>Lock screen and CarPlay</b> — title, artist, artwork and transport
         controls are published to iOS, so the usual places work as expected.</li>
@@ -846,39 +853,47 @@
       <div>
         <h3>Appearance</h3>
         <p>Each row cycles its value when you press Select — there are no sliders
-          or switches to hunt for.</p>
+          or switches to hunt for. Rows marked <b>Pro</b> open the upgrade
+          screen until VintagePod Pro is unlocked.</p>
         <ul class="feat">
-          <li><b>Body Color</b> — Graphite, Silver, White, Red, Blue.</li>
-          <li><b>Wheel Theme</b> — Light or Dark wheel against that body.</li>
+          <li><b>Body Color</b> (Pro) — Graphite, Silver, White, Red, Blue.</li>
           <li><b>Dark Mode</b> — System, Light, or Dark for the screen itself.</li>
           <li><b>Ultra Dark</b> — dims the screen further for night listening.</li>
-          <li><b>Monochrome</b> — <b>Smooth</b> renders a modern greyscale screen;
-            <b>Authentic</b> reproduces the coarse early-model panel, pixel
-            spacing and all. Authentic mode fixes its own text size.</li>
+          <li><b>Monochrome</b> — <b>Authentic</b>, the standard screen, is a
+            coarse, banded LCD with its own fixed text size. With Pro, set it
+            to <b>Off</b> for the full-color screen (free users see this row as
+            <b>Color Screen</b>).</li>
+          <li><b>Screen Tint</b> — Amber, Gray, Green or Blue backlight for the
+            Authentic screen. Hidden when the color screen is on.</li>
           <li><b>Text Size</b> — Small, Default, Large, plus Reset Text Size.
             Hidden in Authentic mode.</li>
           <li><b>Immersive Mode</b> — hides the iOS status bar and keeps the
             screen awake. On by default.</li>
-          <li><b>Glossy Finish</b>, <b>Gloss Angle</b>, <b>Gloss Position</b> —
-            the sheen across the body: on or off, shallow through steep, left to
-            right.</li>
         </ul>
 
         <h3>Equalizer</h3>
         <p>Twenty-two presets, from Acoustic to Vocal Booster, plus <b>Custom</b>:
-          ten bands from 32 Hz to 16 kHz. Spin to pick a band, press Select to
+          ten bands from 32 Hz to 16 kHz. The equalizer is part of Pro. Spin to pick a band, press Select to
           grab it, spin to move it, press again to let go. Start playing something
           first — the custom EQ needs a live audio path to adjust. The selected
           preset is marked and applies to local playback.</p>
 
         <h3>The rest</h3>
         <ul class="feat">
+          <li><b>VintagePod Pro</b> — the top row. Shows the price, your trial's
+            end date, or Unlocked; open it to upgrade or Restore Purchases. Pro
+            adds the color screen, album carousel, body colors, the equalizer and
+            servers.</li>
           <li><b>Language</b> — System, plus English, Español, Français,
             Italiano, 日本語, Português and 中文.</li>
           <li><b>Date &amp; Time</b> — <b>Time in Title</b> puts a clock in the
             title bar of every screen.</li>
           <li><b>Repeat</b> — Off, All, or One.</li>
-          <li><b>About</b> — version and credits.</li>
+          <li><b>Servers</b> (Pro) — connect a Subsonic, Navidrome or Jellyfin
+            server.</li>
+          <li><b>Wheel Tutorial</b> — replay the first-run lessons.</li>
+          <li><b>Touch Screen</b> — On or Off. On by default.</li>
+          <li><b>About</b> — version, credits and a link to this guide.</li>
         </ul>
       </div>
 
@@ -886,13 +901,16 @@
         <figure class="lcd">
           <div class="lcd__bar"><span>Settings</span><span>9:41</span></div>
           <ul class="lcd__rows">
+            <li><span>VintagePod Pro</span><span>›</span></li>
             <li class="is-hl"><span>Appearance</span><span>›</span></li>
             <li><span>Language</span><span>›</span></li>
             <li><span>Date &amp; Time</span><span>›</span></li>
             <li><span>Repeat: All</span></li>
-            <li><span>Equalizer</span><span>›</span></li>
+            <li><span>EQ</span><span>›</span></li>
             <li><span>Servers</span><span>›</span></li>
             <li><span>Import Music</span><span>›</span></li>
+            <li><span>Wheel Tutorial</span></li>
+            <li><span>Touch Screen: On</span></li>
             <li><span>About</span><span>›</span></li>
           </ul>
         </figure>
@@ -910,7 +928,7 @@
     <p class="path">Main › Extras › Games</p>
 
     <p>All six are played entirely on the wheel. Press the centre button to
-      start, and again to pause or restart. MENU leaves.</p>
+      start, and again to pause or restart. BACK leaves.</p>
 
     <div class="table-scroll">
       <table>
@@ -941,7 +959,7 @@
             <td>Solitaire</td>
             <td>Moves the cursor</td>
             <td>Lift a card, press again to drop</td>
-            <td>Hold centre to restart · MENU cancels a carry · draw three,
+            <td>Hold centre to restart · BACK cancels a carry · draw three,
               unlimited redeals</td>
           </tr>
           <tr>
@@ -973,23 +991,44 @@
         catalogue track and there is no active subscription on this device. Songs
         stored on the device itself always play.</li>
       <li><b>The library is empty after importing.</b> Run <b>Settings › Import
-        Music › Rescan Library</b>. Files in formats VintagePod can't decode —
-        Ogg Vorbis among them — are skipped during the scan.</li>
+        Music › Rescan Library</b>. Files in formats VintagePod can't decode
+        are skipped during the scan.</li>
       <li><b>No lyrics.</b> The screen says so once the search finishes. Nothing
         found is remembered, so the same track won't hit the network again.</li>
       <li><b>Text is too small to read.</b> <b>Appearance › Text Size</b>, unless
         Monochrome is set to Authentic — that mode sets its own size on purpose.
-        Switch it to Smooth to get the control back.</li>
+        The full-color screen (Pro) brings the control back.</li>
       <li><b>The wheel feels imprecise.</b> Spin in wide circles near the outer
         edge. Small movements near the centre count as a press, not a spin.</li>
     </ul>
   </section>
 
   <footer>
-    <p><strong>VintagePod 0.1.0</strong> — an original click-wheel music player.
+    <p><strong>VintagePod 0.1.0</strong> — an original scroll-wheel music player.
       Not affiliated with, or endorsed by, Apple Inc.</p>
     <p>Screen font: FA Sysfont C by Alina Sava (fontsarena.com), SIL OFL 1.1.
       Radio directory data from radio-browser.info. Lyrics from LRCLIB.</p>
+    <p>Ogg Vorbis playback uses libogg and libvorbis, Copyright &copy; 2002-2020
+      Xiph.Org Foundation, under the BSD 3-Clause licence. Redistribution and use in
+      source and binary forms, with or without modification, are permitted provided
+      that the following conditions are met: redistributions of source code must
+      retain the above copyright notice, this list of conditions and the following
+      disclaimer; redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution; neither
+      the name of the Xiph.Org Foundation nor the names of its contributors may be
+      used to endorse or promote products derived from this software without
+      specific prior written permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+      HOLDERS AND CONTRIBUTORS &ldquo;AS IS&rdquo; AND ANY EXPRESS OR IMPLIED
+      WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+      MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+      EVENT SHALL THE FOUNDATION OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+      INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+      LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+      PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+      LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+      OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+      ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
     <p><a href="privacy-policy.html">Privacy policy</a></p>
   </footer>
 
@@ -1001,20 +1040,20 @@
       ring: {
         zone: "The ring",
         title: "Spin to move",
-        body: "Drag your finger around the outer ring. Every 15 degrees clicks one step — down the list, along Cover Flow, up the volume. Spin further and faster to cover a long list; the wheel keeps counting as long as your finger keeps circling.",
-        hold: "<strong>Good to know:</strong> the four labels are printed on the ring, but the zones are wedges — the whole top quarter is MENU, the whole bottom quarter is play/pause. You never have to aim."
+        body: "Drag your finger around the outer ring. Every 15 degrees clicks one step — down the list, along the album carousel, up the volume. Spin further and faster to cover a long list; the wheel keeps counting as long as your finger keeps circling.",
+        hold: "<strong>Good to know:</strong> the four round buttons under the wheel do the same jobs, and the unmarked ring still answers too — the whole top quarter is BACK, the whole bottom quarter is play/pause. You never have to aim."
       },
       select: {
         zone: "Centre button",
         title: "Select, and hold for options",
         body: "A press opens the highlighted row, plays the highlighted song, or moves Now Playing to its next stage. It is the only way forward through the menus.",
-        hold: "<strong>Hold it</strong> on any song, album, artist, genre or playlist row to get options: Add to On-The-Go, Remove from a playlist, Browse Album, Browse Artist."
+        hold: "<strong>Hold it</strong> on any song, album, artist, genre or playlist row to get options: Add to Quick List, Remove from a playlist, Browse Album, Browse Artist."
       },
       menu: {
-        zone: "MENU · top quarter",
+        zone: "BACK · top quarter",
         title: "Back, one screen at a time",
-        body: "MENU pops back to where you came from, with the highlight still on the row you left. Nothing is ever lost by going back.",
-        hold: "<strong>Hold MENU</strong> to jump straight to the main menu, however deep you are."
+        body: "BACK pops back to where you came from, with the highlight still on the row you left. Nothing is ever lost by going back.",
+        hold: "<strong>Hold BACK</strong> to jump straight to the main menu, however deep you are."
       },
       prev: {
         zone: "◀◀ · left quarter",
@@ -1032,7 +1071,7 @@
         zone: "▶❙❙ · bottom quarter",
         title: "Play, pause, or play this",
         body: "With nothing highlighted that can be played, it simply toggles playback.",
-        hold: "<strong>With an album, artist, playlist, rating shelf or Cover Flow cover highlighted</strong>, it plays that whole thing at once — no need to open it first."
+        hold: "<strong>With an album, artist, playlist, rating shelf or album-carousel cover highlighted</strong>, it plays that whole thing at once — no need to open it first."
       }
     };
 
