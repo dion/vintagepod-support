@@ -8,20 +8,20 @@
   :root {
     color-scheme: light dark;
 
-    /* Palette drawn from the device itself: pearl polycarbonate shell, chrome
-       trim, a backlit STN screen, and the blue selection bar of the menu UI. */
-    --shell:      #ECEAE5;
-    --shell-deep: #DEDBD4;
-    --card:       #F7F6F3;
+    /* Palette drawn from the app's default look: a pale body, line-art ink
+       wheel and keys, and the amber backlit LCD with its dark selection bar. */
+    --shell:      #E6E7EA;
+    --shell-deep: #DADBDF;
+    --card:       #F1F2F4;
     --chrome:     #A9AEB4;
-    --rule:       #D3CFC7;
+    --rule:       #CDCED3;
     --ink:        #17191C;
     --ink-soft:   #5B6069;
-    --lcd:        #C7CFB8;
-    --lcd-rule:   #ABB69C;
-    --lcd-ink:    #262E22;
-    --hl-a:       #2B62CC;
-    --hl-b:       #5E92EA;
+    --line:       #2A2B2F;
+    --bezel:      #2A2B2F;
+    --lcd:        #F1C67A;
+    --lcd-ink:    #4A2A0E;
+    --hl-a:       #A8640F;
     --focus:      #B4451F;
 
     --display: -apple-system, "SF Pro Display", system-ui, sans-serif;
@@ -38,8 +38,9 @@
       --rule:       #2A2E35;
       --ink:        #EEEFF2;
       --ink-soft:   #979DA7;
-      --hl-a:       #3C74E0;
-      --hl-b:       #74A2F2;
+      --line:       #C9CCD2;
+      --bezel:      #000000;
+      --hl-a:       #E5A443;
       --focus:      #FF8A5C;
     }
   }
@@ -162,26 +163,13 @@
     border-bottom: 1px solid var(--rule);
   }
 
+  /* The default buttons skin: an unlabeled line-art ring, then four round keys. */
   .wheel {
     position: relative;
     aspect-ratio: 1;
     border-radius: 50%;
-    background:
-      radial-gradient(circle at 50% 32%, #FDFDFC 0%, #E6E4DF 62%, #CFCCC5 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.9),
-      inset 0 0 0 1px rgba(0,0,0,0.14),
-      0 14px 34px -18px rgba(0,0,0,0.55);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .wheel {
-      background: radial-gradient(circle at 50% 32%, #3A3F47 0%, #24282E 64%, #171A1E 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.10),
-        inset 0 0 0 1px rgba(0,0,0,0.6),
-        0 14px 34px -18px rgba(0,0,0,0.8);
-    }
+    background: transparent;
+    box-shadow: inset 0 0 0 3px var(--line);
   }
 
   /* The lit wedge follows the app's real zone geometry: four 90° quadrants
@@ -192,8 +180,8 @@
     border-radius: 50%;
     background: conic-gradient(
       from var(--from, 315deg),
-      color-mix(in srgb, var(--hl-a) 42%, transparent) 0deg,
-      color-mix(in srgb, var(--hl-a) 42%, transparent) 90deg,
+      color-mix(in srgb, var(--hl-a) 30%, transparent) 0deg,
+      color-mix(in srgb, var(--hl-a) 30%, transparent) 90deg,
       transparent 90deg
     );
     opacity: 0;
@@ -220,7 +208,8 @@
     opacity: 1;
   }
 
-  /* Zone hit targets. Buttons, so the wheel is fully keyboard operable. */
+  /* Zone hit targets. Buttons, so the wheel is fully keyboard operable. The ring
+     is unmarked in the app, so the quarter targets carry no visible label. */
   .wheel__zone {
     position: absolute;
     appearance: none;
@@ -228,21 +217,42 @@
     border: 0;
     padding: 0;
     cursor: pointer;
-    color: var(--ink-soft);
-    font-family: var(--display);
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    transition: color 160ms ease;
+    font-size: 0;
+    border-radius: 50%;
   }
-  .wheel__zone:hover { color: var(--ink); }
-  .wheel__zone[aria-pressed="true"] { color: var(--hl-a); }
 
-  .wheel__zone--menu { top: 7%;  left: 50%; transform: translateX(-50%); }
-  .wheel__zone--play { bottom: 7%; left: 50%; transform: translateX(-50%); }
-  .wheel__zone--prev { left: 7%;  top: 50%; transform: translateY(-50%); }
-  .wheel__zone--next { right: 7%; top: 50%; transform: translateY(-50%); }
+  .wheel__zone--menu { top: 3%;  left: 50%; width: 30%; height: 24%; transform: translateX(-50%); }
+  .wheel__zone--play { bottom: 3%; left: 50%; width: 30%; height: 24%; transform: translateX(-50%); }
+  .wheel__zone--prev { left: 3%;  top: 50%; width: 24%; height: 30%; transform: translateY(-50%); }
+  .wheel__zone--next { right: 3%; top: 50%; width: 24%; height: 30%; transform: translateY(-50%); }
+
+  .keys {
+    display: flex;
+    justify-content: space-between;
+    margin: 22px 2% 0;
+  }
+  .key {
+    appearance: none;
+    width: 19%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: inset 0 0 0 2.5px var(--line);
+    color: var(--line);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: box-shadow 160ms ease, color 160ms ease;
+  }
+  .key svg { width: 34%; height: 34%; }
+  .key[aria-pressed="true"] {
+    color: var(--hl-a);
+    box-shadow:
+      inset 0 0 0 2.5px var(--hl-a),
+      0 0 0 5px color-mix(in srgb, var(--hl-a) 18%, transparent);
+  }
 
   .wheel__zone--ring {
     top: 50%; left: 50%;
@@ -271,21 +281,13 @@
     padding: 0;
     cursor: pointer;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 34%, #FBFAF8 0%, #E4E1DB 70%, #CBC7C0 100%);
-    box-shadow:
-      inset 0 0 0 1.5px rgba(0,0,0,0.16),
-      inset 0 -1px 0 rgba(255,255,255,0.8);
+    background: var(--shell);
+    box-shadow: inset 0 0 0 3px var(--line);
     transition: box-shadow 160ms ease;
-  }
-  @media (prefers-color-scheme: dark) {
-    .wheel__center {
-      background: radial-gradient(circle at 50% 34%, #40454D 0%, #2A2E34 72%, #1D2126 100%);
-      box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,255,255,0.08);
-    }
   }
   .wheel__center[aria-pressed="true"] {
     box-shadow:
-      inset 0 0 0 2px var(--hl-a),
+      inset 0 0 0 3px var(--hl-a),
       0 0 0 6px color-mix(in srgb, var(--hl-a) 18%, transparent);
   }
 
@@ -344,39 +346,45 @@
     border-radius: 6px;
     padding: 0;
     overflow: hidden;
-    box-shadow:
-      0 0 0 1px rgba(0,0,0,0.28),
-      0 0 0 7px var(--chrome),
-      0 12px 28px -16px rgba(0,0,0,0.6);
+    box-shadow: 0 0 0 6px var(--bezel);
     font-family: var(--mono);
     color: var(--lcd-ink);
     position: relative;
   }
 
-  /* Faint scanlines: the one texture the whole page allows itself. */
-  .lcd::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgba(0,0,0,0.045) 0 1px,
-      transparent 1px 3px
-    );
-  }
-
+  /* Title bar as the app draws it: play state left, title centred, battery right. */
   .lcd__bar {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 10px;
-    padding: 5px 9px;
-    font-size: 0.72rem;
+    gap: 8px;
+    margin: 0 7px;
+    padding: 6px 2px 5px;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    border-bottom: 1px solid var(--lcd-rule);
-    background: color-mix(in srgb, var(--lcd) 88%, #ffffff);
+    border-bottom: 2px solid var(--lcd-ink);
+  }
+  .lcd__st { font-size: 0.62rem; }
+  .lcd__batt {
+    justify-self: end;
+    width: 18px;
+    height: 9px;
+    border: 1.5px solid var(--lcd-ink);
+    border-radius: 2px;
+    background: var(--lcd-ink);
+    background-clip: content-box;
+    padding: 1px;
+    position: relative;
+  }
+  .lcd__batt::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 1.5px;
+    width: 2px;
+    height: 3px;
+    background: var(--lcd-ink);
   }
 
   .lcd__rows {
@@ -397,9 +405,12 @@
   }
 
   .lcd__rows .is-hl {
-    background: linear-gradient(to bottom, var(--hl-b), var(--hl-a));
-    color: #fff;
+    background: var(--lcd-ink);
+    color: var(--lcd);
     font-weight: 600;
+    margin: 0 7px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 
   .lcd__rows .is-dim { opacity: 0.42; }
@@ -562,8 +573,8 @@
     <p class="eyebrow">VintagePod · User guide · iPhone &amp; iPad</p>
     <h1>Everything runs through the wheel.</h1>
     <p class="lede">VintagePod is a scroll-wheel music player for iOS. There are no
-      tab bars and no swipe gestures — you spin, press, and hold a single wheel to reach
-      every screen. Learn the wheel and you know the whole app.</p>
+      tab bars — you spin the wheel, press its centre, and use the four round keys
+      beneath it to reach every screen. Learn the wheel and you know the whole app.</p>
     <div class="masthead__meta">
       <p class="eyebrow">iOS 17 or later</p>
       <p class="eyebrow">iPhone · portrait</p>
@@ -573,18 +584,32 @@
 
   <!-- ── Hero: interactive wheel ───────────────────────────────────────── -->
   <div class="hero">
-    <div>
+    <div id="device">
       <div class="wheel" id="wheel" data-zone="ring">
         <div class="wheel__lit"></div>
         <div class="wheel__ring"></div>
         <button class="wheel__zone wheel__zone--ring" data-zone="ring" aria-pressed="true">Spin the ring</button>
-        <button class="wheel__zone wheel__zone--menu" data-zone="menu" aria-pressed="false">Menu</button>
-        <button class="wheel__zone wheel__zone--prev" data-zone="prev" aria-pressed="false" aria-label="Previous">◀◀</button>
-        <button class="wheel__zone wheel__zone--next" data-zone="next" aria-pressed="false" aria-label="Next">▶▶</button>
-        <button class="wheel__zone wheel__zone--play" data-zone="play" aria-pressed="false" aria-label="Play and pause">▶ ❙❙</button>
+        <button class="wheel__zone wheel__zone--menu" data-zone="menu" aria-pressed="false" aria-label="Back, top quarter of the ring">Back</button>
+        <button class="wheel__zone wheel__zone--prev" data-zone="prev" aria-pressed="false" aria-label="Previous, left quarter of the ring">Previous</button>
+        <button class="wheel__zone wheel__zone--next" data-zone="next" aria-pressed="false" aria-label="Next, right quarter of the ring">Next</button>
+        <button class="wheel__zone wheel__zone--play" data-zone="play" aria-pressed="false" aria-label="Play and pause, bottom quarter of the ring">Play</button>
         <button class="wheel__center" data-zone="select" aria-pressed="false" aria-label="Select, the centre button"></button>
       </div>
-      <p class="wheel__caption">Pick a zone to read what it does</p>
+      <div class="keys">
+        <button class="key" data-zone="prev" aria-pressed="false" aria-label="Previous key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5v14M19 5L8 12l11 7z"/></svg>
+        </button>
+        <button class="key" data-zone="menu" aria-pressed="false" aria-label="Back key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg>
+        </button>
+        <button class="key" data-zone="play" aria-pressed="false" aria-label="Play and pause key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+        <button class="key" data-zone="next" aria-pressed="false" aria-label="Next key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M19 5v14M5 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <p class="wheel__caption">Pick a key or a part of the wheel</p>
     </div>
 
     <div class="readout" id="readout" aria-live="polite">
@@ -595,9 +620,9 @@
         further and faster to cover a long list; the wheel keeps counting as long
         as your finger keeps circling.</p>
       <div class="readout__hold">
-        <p id="readout-hold"><strong>Good to know:</strong> the four round buttons under the
-          wheel do the same jobs, and the unmarked ring still answers too — the whole
-          top quarter is BACK, the whole bottom quarter is play/pause. You never have to aim.</p>
+        <p id="readout-hold"><strong>Good to know:</strong> the ring is unmarked, but its
+          quarters still work as buttons and match the keys underneath — the whole top
+          quarter is BACK, the whole bottom quarter is play/pause. You never have to aim.</p>
       </div>
     </div>
   </div>
@@ -607,7 +632,8 @@
     <p class="eyebrow">Reference</p>
     <h2>Every gesture</h2>
     <p>Six inputs cover the entire app. Screens change what a spin means — never
-      what a press means.</p>
+      what a press means. BACK, previous, play/pause and next each have a round
+      key under the wheel, and the matching quarter of the ring does the same.</p>
 
     <dl class="ref">
       <dt>Spin the ring</dt>
@@ -628,15 +654,15 @@
       <dt>Hold BACK</dt>
       <dd>Jumps straight to the main menu from anywhere.</dd>
 
-      <dt>◀◀ / ▶▶</dt>
+      <dt>Previous / Next</dt>
       <dd>Previous and next track — from any screen, whether or not you can see
         the player.</dd>
 
-      <dt>Hold ◀◀ / ▶▶</dt>
+      <dt>Hold Previous / Next</dt>
       <dd>Rewind and fast-forward. Engages after half a second, then keeps
         moving until you let go.</dd>
 
-      <dt>▶❙❙</dt>
+      <dt>Play/pause</dt>
       <dd>Play or pause. With an album, artist, playlist or album-carousel cover
         highlighted, it plays that whole thing immediately instead.</dd>
 
@@ -681,7 +707,7 @@
 
       <div>
         <figure class="lcd">
-          <div class="lcd__bar"><span>Import Music</span><span>▮</span></div>
+          <div class="lcd__bar"><span class="lcd__st"></span><span>Import Music</span><span class="lcd__batt"></span></div>
           <ul class="lcd__rows">
             <li class="is-hl"><span>Import Files…</span><span>›</span></li>
             <li><span>Import Music Library</span><span>›</span></li>
@@ -732,9 +758,8 @@
 
       <div>
         <figure class="lcd">
-          <div class="lcd__bar"><span>Music</span><span>▶</span></div>
+          <div class="lcd__bar"><span class="lcd__st">▶</span><span>Music</span><span class="lcd__batt"></span></div>
           <ul class="lcd__rows">
-            <li><span>Album Carousel</span><span>›</span></li>
             <li><span>Search…</span></li>
             <li class="is-hl"><span>Playlists</span><span>›</span></li>
             <li><span>Artists</span><span>›</span></li>
@@ -810,7 +835,7 @@
 
       <div>
         <figure class="lcd">
-          <div class="lcd__bar"><span>Radio</span><span>▶</span></div>
+          <div class="lcd__bar"><span class="lcd__st">▶</span><span>Radio</span><span class="lcd__batt"></span></div>
           <ul class="lcd__rows">
             <li><span>Favorites</span><span>›</span></li>
             <li><span>Search…</span></li>
@@ -899,7 +924,7 @@
 
       <div>
         <figure class="lcd">
-          <div class="lcd__bar"><span>Settings</span><span>9:41</span></div>
+          <div class="lcd__bar"><span class="lcd__st">▶</span><span>Settings</span><span class="lcd__batt"></span></div>
           <ul class="lcd__rows">
             <li><span>VintagePod Pro</span><span>›</span></li>
             <li class="is-hl"><span>Appearance</span><span>›</span></li>
@@ -1041,7 +1066,7 @@
         zone: "The ring",
         title: "Spin to move",
         body: "Drag your finger around the outer ring. Every 15 degrees clicks one step — down the list, along the album carousel, up the volume. Spin further and faster to cover a long list; the wheel keeps counting as long as your finger keeps circling.",
-        hold: "<strong>Good to know:</strong> the four round buttons under the wheel do the same jobs, and the unmarked ring still answers too — the whole top quarter is BACK, the whole bottom quarter is play/pause. You never have to aim."
+        hold: "<strong>Good to know:</strong> the ring is unmarked, but its quarters still work as buttons and match the keys underneath — the whole top quarter is BACK, the whole bottom quarter is play/pause. You never have to aim."
       },
       select: {
         zone: "Centre button",
@@ -1050,25 +1075,25 @@
         hold: "<strong>Hold it</strong> on any song, album, artist, genre or playlist row to get options: Add to Quick List, Remove from a playlist, Browse Album, Browse Artist."
       },
       menu: {
-        zone: "BACK · top quarter",
+        zone: "BACK · ‹ key or top quarter",
         title: "Back, one screen at a time",
         body: "BACK pops back to where you came from, with the highlight still on the row you left. Nothing is ever lost by going back.",
         hold: "<strong>Hold BACK</strong> to jump straight to the main menu, however deep you are."
       },
       prev: {
-        zone: "◀◀ · left quarter",
+        zone: "Previous · first key or left quarter",
         title: "Previous, or rewind",
         body: "A tap goes to the previous track. It works from any screen — mid-game, mid-menu, anywhere — because transport controls are never captured by a screen.",
         hold: "<strong>Hold it</strong> and playback rewinds: half a second to engage, then continuously until you lift your finger."
       },
       next: {
-        zone: "▶▶ · right quarter",
+        zone: "Next · last key or right quarter",
         title: "Next, or fast-forward",
         body: "A tap skips to the next track in the queue, from any screen. In Tanker Battle, ◀◀ and ▶▶ drive the tank instead.",
         hold: "<strong>Hold it</strong> to fast-forward: half a second to engage, then continuously until you let go."
       },
       play: {
-        zone: "▶❙❙ · bottom quarter",
+        zone: "Play/pause · third key or bottom quarter",
         title: "Play, pause, or play this",
         body: "With nothing highlighted that can be played, it simply toggles playback.",
         hold: "<strong>With an album, artist, playlist, rating shelf or album-carousel cover highlighted</strong>, it plays that whole thing at once — no need to open it first."
@@ -1080,7 +1105,7 @@
     var titleEl = document.getElementById("readout-title");
     var bodyEl = document.getElementById("readout-body");
     var holdEl = document.getElementById("readout-hold");
-    var buttons = wheel.querySelectorAll("[data-zone]");
+    var buttons = document.getElementById("device").querySelectorAll("button[data-zone]");
 
     function show(name) {
       var c = COPY[name];
