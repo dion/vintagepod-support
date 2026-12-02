@@ -117,7 +117,8 @@
     There are no analytics, no ad tracking, and no user accounts. Your music library data and your
     server credentials stay on your device. The App does look up <em>song metadata</em> — artwork
     and lyrics — on public music databases, and it does that automatically; the section on
-    <a href="#network">Network Connections</a> explains exactly what is sent.
+    <a href="#network">Network Connections</a> explains exactly what is sent. VintagePod uses YouTube
+    API Services; see <a href="#youtube">YouTube API Services</a> below.
   </div>
 
   <h2>Overview</h2>
@@ -173,6 +174,22 @@
       <td>Stored locally in the App's private preference storage on your device</td>
     </tr>
     <tr>
+      <td>Google sign-in (only if you sign in with Google for YouTube)</td>
+      <td>So the App can list your YouTube channel name, liked videos, playlists, and
+        subscriptions</td>
+      <td>The grant itself is held by Google Play services on your device, not by the App. The App
+        stores only a note that you are signed in; the short-lived access token is kept in memory
+        only and never written to storage</td>
+    </tr>
+    <tr>
+      <td>YouTube data (channel name, playlist and channel names, video titles, durations,
+        categories, and thumbnails)</td>
+      <td>To show your YouTube playlists and videos in the App's menus and on the Now Playing
+        screen</td>
+      <td>Held in memory while the App runs and discarded when it closes; the thumbnail of the
+        playing video is cached in the App's on-device image cache</td>
+    </tr>
+    <tr>
       <td>A crash log, if the App crashes</td>
       <td>So you can see what went wrong and include it if you report a problem</td>
       <td>Written to a file in the App's private storage. It is <strong>never</strong> transmitted
@@ -182,7 +199,8 @@
 
   <h2>Data We Do Not Collect</h2>
   <ul>
-    <li>No account or sign-up is required to use the App.</li>
+    <li>No account or sign-up is required to use the App. Signing in with Google is optional and
+      only needed for YouTube.</li>
     <li>No analytics, crash reporting, or usage-tracking SDKs are included in the App.</li>
     <li>The Android advertising ID is not read or used, and there is no advertising in the App.</li>
     <li>We do not operate any server that receives your library, listening activity, or personal
@@ -203,6 +221,10 @@
     you subscribe to and internet radio stations you play: your device contacts those publishers'
     servers directly, which necessarily exposes your IP address to them, as visiting any website
     would.
+  </p>
+  <p>
+    If you use YouTube in the App, it connects directly to Google and YouTube, as described in
+    <a href="#youtube">YouTube API Services</a> below.
   </p>
   <p>
     Streamed music, podcast episodes, and radio are played live. The App does not download them to
@@ -257,6 +279,65 @@
     level.
   </p>
 
+  <h2 id="youtube">YouTube API Services</h2>
+  <p>
+    VintagePod uses <strong>YouTube API Services</strong> to let you play YouTube videos and browse
+    your own YouTube library. By using these features you are also subject to the
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+    (https://policies.google.com/privacy) and the
+    <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+  </p>
+  <ul>
+    <li><strong>Playback.</strong> Videos play in YouTube's official embedded player, which is
+      loaded from YouTube and may set its own cookies and collect data under Google's Privacy
+      Policy. VintagePod does not read, change, or receive that data.</li>
+    <li><strong>Sign in with Google (optional).</strong> If you sign in, VintagePod asks Google for
+      read-only access to your YouTube account (the <code>youtube.readonly</code> permission), and
+      nothing else — not your email address or profile. It uses that access only to show your
+      channel name, your liked videos, your playlists, and your subscriptions, and to play them.
+      It never posts, likes, uploads, or changes anything in your account.</li>
+    <li><strong>No sharing.</strong> Your YouTube data goes only between your device and Google. It
+      is never sent to us or to any other party, and it is not used for advertising, analytics, or
+      any purpose other than showing and playing your library in the App.</li>
+  </ul>
+  <p>
+    VintagePod's use of information received from Google APIs adheres to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
+    User Data Policy</a>, including the Limited Use requirements.
+  </p>
+
+  <h2>Data Protection</h2>
+  <ul>
+    <li>Google sign-in runs through Google Play services on your device, so VintagePod never sees
+      your Google password. The grant is held by Google Play services; the App writes no Google
+      token to its own storage.</li>
+    <li>The Google access token is kept in memory only and is never written to storage.</li>
+    <li>All connections to Google and YouTube use HTTPS (TLS encryption).</li>
+    <li>Everything else the App stores is kept in its private storage on your device, protected by
+      the Android application sandbox. We run no server, so there is no copy of your data anywhere
+      else to protect or to be breached.</li>
+  </ul>
+
+  <h2>Data Retention and Deletion</h2>
+  <ul>
+    <li><strong>YouTube data</strong> (channel name, playlists, subscriptions, video details) is held
+      in memory only while the App is running and is discarded when the App closes. The thumbnail
+      of the playing video stays in the App's image cache until Android clears it, you clear the
+      App's storage, or the App is uninstalled.</li>
+    <li><strong>Your Google sign-in</strong> is kept until you sign out. Choosing
+      <strong>Sign Out</strong> under Music &gt; YouTube Music clears it from the App and asks Google
+      to revoke VintagePod's access.</li>
+    <li><strong>Revoking access through Google:</strong> in addition to signing out in the App,
+      you can revoke VintagePod's access to your data at any time on Google's security settings
+      page at
+      <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</li>
+    <li><strong>Everything else</strong> (library data, settings, cached artwork, server
+      credentials) stays on your device until you remove it in the App, clear its storage, or
+      uninstall it.</li>
+    <li>Since we never receive your data, we hold none to delete. If you have questions, contact us
+      at the address below.</li>
+  </ul>
+
   <h2 id="credentials">Server Credentials</h2>
   <p>
     Server addresses, usernames, and passwords or API keys are stored as plain text in the App's
@@ -305,7 +386,7 @@
     <tr>
       <td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td>
       <td>To reach your own streaming servers, podcast feeds, radio stations, the metadata services
-        listed above, and Google Play Billing — and to know whether a connection is available
+        listed above, Google and YouTube (if you use YouTube), and Google Play Billing — and to know whether a connection is available
         before the background artwork job runs</td>
     </tr>
     <tr>
@@ -331,7 +412,8 @@
   <p>
     VintagePod does not share, sell, rent, or disclose your data to any third party. Beyond the
     metadata lookups described above — which carry song titles and artist and album names only —
-    nothing about you or your library leaves your device on our behalf.
+    and YouTube, which you choose to use and which talks directly to Google, nothing about you or
+    your library leaves your device on our behalf.
   </p>
 
   <h2>Children's Privacy</h2>
@@ -347,6 +429,9 @@
       <strong>Settings &gt; Apps &gt; VintagePod &gt; Permissions</strong>.</li>
     <li>You can remove a configured streaming server from within the App, which deletes its saved
       address, username, and password from your device.</li>
+    <li>You can sign out of Google in the App, and revoke VintagePod's access at
+      <a href="https://security.google.com/settings/security/permissions">Google's security
+      settings page</a>.</li>
     <li>Clearing the App's storage, or uninstalling it, removes the library database, your
       settings, your ratings and playlists, cached artwork, and cached lyrics from your device.</li>
     <li>Purchases are recorded against your Google account rather than your device, so they are not
@@ -369,7 +454,8 @@
     VintagePod is an independent app. It is not affiliated with or endorsed by Google LLC,
     Apple Inc. (whose iTunes Search API is used to look up album artwork), the MusicBrainz project,
     the Cover Art Archive, LRCLIB, radio-browser.info, or any media-server project named here.
-    All trademarks are the property of their respective owners.
+    YouTube is a trademark of Google LLC. All trademarks are the property of their respective
+    owners.
   </footer>
 
 </div>
